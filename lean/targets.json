@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094922-3A36-DefantPowerfulSolitudeOfConjugatePrimePowerProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal O_d=\\mathcal O_{\\mathbb Q(\\sqrt d)}$. For every $d\\in K$, every prime element $\\pi\\in\\mathcal O_d$, and all positive integers $\\alpha_1,\\alpha_2,n$, is\n$$x=\\pi^{\\alpha_1}\\overline{\\pi}^{\\alpha_2}$$\nnecessarily $n$-powerfully solitary in $\\mathcal O_d$? Here $\\overline{\\pi}$ denotes quadratic conjugation. In other words, must every $z\\in\\mathcal O_d\\setminus\\{0\\}$ with $I_n(z)=I_n(x)$ satisfy $|z|=|x|$?",
+          "title": "Defant’s question on powerful solitude of products of conjugate prime powers",
+          "value": "The question tests whether the solitude theorem for powers of one prime extends to a product with its conjugate at independently chosen exponents."
+        },
+        "zh": {
+          "statement": "记 $\\mathcal O_d=\\mathcal O_{\\mathbb Q(\\sqrt d)}$。对每个 $d\\in K$、每个环 $\\mathcal O_d$ 的素元 $\\pi$，以及任意正整数 $\\alpha_1,\\alpha_2,n$，\n$$x=\\pi^{\\alpha_1}\\overline{\\pi}^{\\alpha_2}$$\n是否必为 $\\mathcal O_d$ 中的 $n$-幂孤立元？这里 $\\overline{\\pi}$ 是 $\\pi$ 的二次共轭。也就是说，对每个满足 $I_n(z)=I_n(x)$ 的 $z\\in\\mathcal O_d\\setminus\\{0\\}$，是否必有 $|z|=|x|$？",
+          "title": "Defant 关于共轭素元幂乘积的幂孤立性问题",
+          "value": "此问考察单个素元幂的孤立性定理能否推广到素元与其共轭分别取幂后所得的乘积，其中两个指数独立选取。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Defant"
+        ],
+        "locator": "Section Four, page twenty-three, the unnumbered question immediately following the statement of Conjecture Four dot One.",
+        "path": "README.md",
+        "prior_credit": "Colin Defant posed the question and proved the single prime power case and some cases at odd index exponents. The TrureTuring dossier records the negative answer to the adjoining question using the same split prime counterexample as for the numbered conjecture.",
+        "revision": "3226869ede58ebb53f5c56f4aab00cd041317b25",
+        "sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d"
+      },
+      "state": "preparing",
+      "target_digest": "771d54e80a5c0225a3cb4e113048dfcfbe8b2c1859c4e4100bf7ba6f23123252"
+    }
+  }
 }
