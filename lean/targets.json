@@ -24,6 +24,30 @@
           "value": "此问考察单个素元幂的孤立性定理能否推广到素元与其共轭分别取幂后所得的乘积，其中两个指数独立选取。"
         }
       },
+      "review": {
+        "boundary_cases": "The three angle sectors include the initial ray and exclude the terminal ray. Zero is excluded from the index, the factors and the comparator. The three exponent ranges start at one and permit both equal and unequal product exponents.",
+        "correspondence": {
+          "conclusion": "The product is nonzero, as follows from the hypotheses, and any nonzero element of the same ring with its index must share its absolute value.",
+          "correspondence": "The coordinate ring is the paper’s ring in the positive imaginary embedding. The finite divisor sum and the order of the implications match the paper after exchanging the two sides of its symmetric equalities.",
+          "definitions": "The introduction fixes the rings, integral bases and complex absolute value. Section Two supplies the associate sectors, divisor power sum, normalized abundancy index and definition of powerful solitude.",
+          "hypotheses": "The radicand belongs to the paper’s nine element set, the base is a prime element of its integer ring, and the two product exponents and the index exponent independently range over positive integers.",
+          "reviewer": "site-review-2bcHRMwh54Qw3djpaC7cS1mRLgkgtWLfeErK4IQRVU0",
+          "scope": "The proposition records Defant’s separate stronger question in its positive direction. The bounds and the ring prime quantifier retain both split and associate cases, and include even as well as odd index exponents.",
+          "source_statement": "The unnumbered second sentence immediately after the statement of Conjecture Four dot One on page twenty-three asks about all products of positive powers of a ring prime and its conjugate."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib. Its quadratic algebra, conjugation, norm, real powers and finite support summation supply the definitions. The statement carries no assumption about the answer or prior work.",
+        "domains": "The radicand and ring coordinates are integral. The exponents of the factors and the index are positive naturals. Absolute values and normalized indices are real, and each comparator lies in the selected ring.",
+        "evidence": {
+          "audit_sha256": "6a880e81f243099a2ad03e26299283ae75c5eed17a9c24042da64a249025f549",
+          "owner_pull_request": 1,
+          "proposal_sha256": "638e7fad59130fef19c909e967fa29e823856febff30d892dd358d2da5e7e4ae"
+        },
+        "nonvacuity": "Each selected ring is an imaginary quadratic domain. Nonzero elements have positive norm and finitely many sector divisors. The element one is always such a divisor. Ring primes exist, and the product itself is one admissible comparator.",
+        "preparer": "site-publication-3226869ede58ebb53f5c56f4aab00cd041317b25",
+        "reviewer": "site-review-2bcHRMwh54Qw3djpaC7cS1mRLgkgtWLfeErK4IQRVU0",
+        "source_sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d",
+        "target_digest": "771d54e80a5c0225a3cb4e113048dfcfbe8b2c1859c4e4100bf7ba6f23123252"
+      },
       "source": {
         "authors": [
           "Colin Defant"
@@ -34,7 +58,7 @@
         "revision": "3226869ede58ebb53f5c56f4aab00cd041317b25",
         "sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "771d54e80a5c0225a3cb4e113048dfcfbe8b2c1859c4e4100bf7ba6f23123252"
     }
   }

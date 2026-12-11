@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two small exceptional unit groups at negative one and negative three remain in scope. Zero and positive radicands are excluded.",
+      "clause": "radicands",
+      "conclusion": "The rest of the proposition applies within the ring attached to each allowed radicand.",
+      "definitions": "The finite set and all nine signs are identical to the set specified on page three.",
+      "dependencies": "The introduction identifies the nine rings and Lean uses ordinary membership in an integer finite set.",
+      "hypotheses": "The membership premise selects precisely the nine negative squarefree radicands used in the paper.",
+      "nonvacuity": "The allowed set contains nine distinct integers and each gives an actual imaginary quadratic ring.",
+      "quantifiers": "Every integer radicand satisfying the displayed membership condition is in scope.",
+      "scope_and_credit": "The ring scope follows Defant’s introduction and carries over to the unnumbered question on page twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residue one branch has an integral constant coefficient. The remaining allowed residues use the square root basis.",
+      "clause": "integral-basis",
+      "conclusion": "The integral coordinates represent the whole ring of integers in the embedding with positive imaginary generator.",
+      "definitions": "The half integral generator satisfies the quadratic relation with linear coefficient one and constant coefficient the radicand minus one divided by four. The other generator squares to the radicand.",
+      "dependencies": "Defant’s introduction gives the two integral bases. Mathlib’s quadratic algebra implements the indicated quadratic relations.",
+      "hypotheses": "The radicand is squarefree and negative and has residue one, two or three modulo four.",
+      "nonvacuity": "Both basis branches occur among the nine radicands and each gives the two integral coordinates of a full ring of integers.",
+      "quantifiers": "The ring and its basis are defined for the same radicand in every instance of the statement.",
+      "scope_and_credit": "The basis is a coordinate presentation of Defant’s rings and places no further restriction on their elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has absolute value zero and is excluded where the index is evaluated. Conjugate and associate elements can share absolute values.",
+      "clause": "absolute-value",
+      "conclusion": "Equal absolute values correspond to equal norms. The normalizing power in the index is strictly positive for nonzero inputs.",
+      "definitions": "Quadratic algebra norm is the product with the quadratic conjugate. Taking the nonnegative real square root gives the ordinary complex absolute value.",
+      "dependencies": "The introduction defines the norm and absolute value. Lean casts the integral quadratic norm to the reals before taking its square root.",
+      "hypotheses": "The negative radicand makes the norm positive definite in these integral coordinates.",
+      "nonvacuity": "The unit one has absolute value one and every nonzero ring element has a positive real absolute value.",
+      "quantifiers": "The same absolute value applies to both comparison elements and every divisor in a fixed ring.",
+      "scope_and_credit": "The magnitude tests Defant’s definition of friendship in the same ring. It does not test identity of the ring elements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive real ray is included and the right angle ray, sixty degree ray or negative real ray is excluded as appropriate. Zero fails all branches.",
+      "clause": "sector",
+      "conclusion": "For the other seven rings the coordinate test gives the upper half plane with the positive real ray, selecting exactly one representative of each associate class.",
+      "definitions": "For Gaussian integers the first quadrant test is positive first coordinate and nonnegative second coordinate. In the Eisenstein ring the same coordinate test describes the angle between the positive real ray and the half integral generator.",
+      "dependencies": "The sectors and their associate convention are given on pages four and five. The two integer coordinates arise from the basis in the introduction.",
+      "hypotheses": "The positive imaginary branch fixes the orientation. The exceptional radicands have unit groups of orders four and six, and the others have units of order two.",
+      "nonvacuity": "The identity is in every sector, and rotating a nonzero element by a unit gives a representative in that sector.",
+      "quantifiers": "Every nonzero ring element is eligible for the sector test determined by its ring.",
+      "scope_and_credit": "Defant uses associates to remove duplicate divisors. Distinct conjugates that are not associates may both contribute.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is one term per associate class, including the class of the unit one and the class of the input. Those classes coincide for a unit.",
+      "clause": "index",
+      "conclusion": "The supported sum and normalization yield the same real abundancy index as Definitions Two dot One and Two dot Two.",
+      "definitions": "Only ring divisors in the sector receive weights. Their absolute values are raised to the index exponent and summed, and the result is divided by the input absolute value raised to the same exponent.",
+      "dependencies": "The paper defines the divisor sum for integer exponents and the index for positive exponents. Lean uses the integer cast in the sum and a natural power in the denominator, with identical values here.",
+      "hypotheses": "The input is nonzero and the sector ensures the counted divisors are nonzero. For a nonzero input each divisor norm is bounded by the input norm.",
+      "nonvacuity": "The sum has finite support because a bound on the positive definite integral norm bounds both coordinates. The unit term contributes one.",
+      "quantifiers": "For each positive index exponent the definition applies to every nonzero input in the current ring.",
+      "scope_and_credit": "The normalized sum is Defant’s ring index. Divisibility means divisibility in the selected ring even when an element is a rational integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both exponents may equal one or differ, and the index may be even or odd. Inert, ramified and split cases are included.",
+      "clause": "prime-product",
+      "conclusion": "The tested element is exactly the product in the unnumbered question, with the conjugation bar on the second base.",
+      "definitions": "The first factor is a power of the chosen ring prime and the second is a power of its quadratic conjugate, supplied by the star operation.",
+      "dependencies": "Page one defines positive naturals and page three distinguishes ring primes from positive rational primes. The integral basis and quadratic star realize the original conjugation.",
+      "hypotheses": "The ring prime is nonzero and the exponents really are positive. There is no requirement that a prime be a rational integer or have a nonassociate conjugate.",
+      "nonvacuity": "The product is nonzero in the quadratic domain since conjugation preserves nonzero elements and the original prime is nonzero.",
+      "quantifiers": "The quantifiers range over every prime element of the selected ring and three independently chosen positive integers.",
+      "scope_and_credit": "The distinct question is posed by Colin Defant immediately after his numbered conjecture. The numbered conjecture quantifies positive rational prime powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product compared with itself satisfies the implication, and associates or conjugates of the same absolute value are allowed. The claim does not demand equal elements.",
+      "clause": "solitude",
+      "conclusion": "Equality of the indices implies equality of absolute values. The Lean equations exchange the displayed sides, preserving the meaning by symmetry.",
+      "definitions": "Defant defines powerful friendship by equal index and unequal absolute value. Absence of such a friend is equivalent to equal index implying equal absolute value.",
+      "dependencies": "Definition Two dot Two on page seven gives the friendship and solitude predicates. The domain and prime assumptions already ensure the additional product nonzero conjunct.",
+      "hypotheses": "Both index arguments are nonzero. The comparator needs neither primality nor a factorization linked to that of the tested product.",
+      "nonvacuity": "The product is itself a nonzero comparator and all required indices are defined by a finite normalized sum in the ring.",
+      "quantifiers": "For each admissible product and exponent the comparison universally ranges over nonzero elements of the same ring.",
+      "scope_and_credit": "The positive proposition is Defant’s question. The Trureturing dossier separately records a counterexample for the unnumbered question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "638e7fad59130fef19c909e967fa29e823856febff30d892dd358d2da5e7e4ae",
+  "repository": "lean4human/L4H-20261211-094922-3A36-DefantPowerfulSolitudeOfConjugatePrimePowerProducts",
+  "reviewer_operation": "site-review-2bcHRMwh54Qw3djpaC7cS1mRLgkgtWLfeErK4IQRVU0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page twenty-three fixes the full unnumbered question, including the conjugate on the second factor and three independent positive exponents. Pages one and three through five fix the naturals, ring scope, primes, bases, conjugation, absolute values, sectors and divisor sum. Definition Two dot Two on page seven turns absence of a powerful friend into the final implication, and the domain assumptions ensure the product is nonzero. No condition from the numbered conjecture or from the partial results is imposed on the stronger question.",
+  "source_digest": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d",
+  "target_id": "proposition"
+}

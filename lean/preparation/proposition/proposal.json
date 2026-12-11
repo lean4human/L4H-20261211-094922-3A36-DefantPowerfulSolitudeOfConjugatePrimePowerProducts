@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The radicands are $K=\\{-163,-67,-43,-19,-11,-7,-3,-2,-1\\}$.",
+      "id": "radicands",
+      "lean_fragment": "∀ d : ℤ, d ∈ ({-163, -67, -43, -19, -11, -7, -3, -2, -1} : Finset ℤ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal O_d=\\mathbb Z[\\omega_d]$ with $\\omega_d=(1+\\sqrt d)/2$ when $d\\equiv 1\\pmod 4$ and $\\omega_d=\\sqrt d$ otherwise. Use the complex embedding in which $\\sqrt d$ has positive imaginary part.",
+      "id": "integral-basis",
+      "lean_fragment": "let R := QuadraticAlgebra ℤ (if d % 4 = 1 then (d - 1) / 4 else d)\n      (if d % 4 = 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The absolute value is $|z|=\\sqrt{z\\overline z}$.",
+      "id": "absolute-value",
+      "lean_fragment": "let absoluteValue : R → ℝ := fun z => Real.sqrt ((QuadraticAlgebra.norm z : ℤ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_d$ consist of the nonzero elements of $\\mathcal O_d$ whose arguments lie in $[0,\\pi/2)$ for $d=-1$, in $[0,\\pi/3)$ for $d=-3$, and in $[0,\\pi)$ otherwise.",
+      "id": "sector",
+      "lean_fragment": "let sector : Set R := {z | if d = -1 ∨ d = -3 then\n        0 < z.re ∧ 0 ≤ z.im\n      else\n        0 < z.im ∨ (z.im = 0 ∧ 0 < z.re)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n>0$ and $z\\ne 0$, set\n$$\nI_n(z)=\\frac{\\displaystyle\\sum_{\\substack{u\\mid z\\\\u\\in A_d}} |u|^n}{|z|^n}.\n$$\nDivisibility is in $\\mathcal O_d$, and the sector chooses exactly one divisor from each associate class.",
+      "id": "index",
+      "lean_fragment": "let divisorSum : ℤ → R → ℝ := by\n      classical\n      exact fun n z => ∑ᶠ u : R, if u ∣ z ∧ u ∈ sector then absoluteValue u ^ n else 0\n    let index : ℕ → R → ℝ := fun n z => divisorSum (n : ℤ) z / absoluteValue z ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d\\in K$, every prime element $\\pi\\in\\mathcal O_d$, and all positive integers $\\alpha_1,\\alpha_2,n$, is\n$$x=\\pi^{\\alpha_1}\\overline{\\pi}^{\\alpha_2}$$\nnecessarily $n$-powerfully solitary in $\\mathcal O_d$? Here $\\overline{\\pi}$ denotes quadratic conjugation.",
+      "id": "prime-product",
+      "lean_fragment": "∀ π : R, Prime π → ∀ a b n : ℕ, 0 < a → 0 < b → 0 < n →\n      let x := π ^ a * (star π) ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, must every $z\\in\\mathcal O_d\\setminus\\{0\\}$ with $I_n(z)=I_n(x)$ satisfy $|z|=|x|$?",
+      "id": "solitude",
+      "lean_fragment": "x ≠ 0 ∧ ∀ z : R, z ≠ 0 → index n x = index n z → absoluteValue x = absoluteValue z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3226869ede58ebb53f5c56f4aab00cd041317b25",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the nine rings in their integral bases, selects one divisor per associate class, and asks whether every nonzero element with the same abundancy index as the product has the same absolute value.",
+      "credit": "Colin Defant posed the unnumbered question and established the single prime power result and several odd index cases. The Trureturing problem dossier records the later negative answer from a split rational prime of value three in the ring with radicand negative eleven.",
+      "motivation": "Defant asked how far the solitude theorem for powers of one prime element extends when a prime and its conjugate are raised to independently chosen positive powers and multiplied.",
+      "statement": "Let $\\mathcal O_d=\\mathcal O_{\\mathbb Q(\\sqrt d)}$. For every $d\\in K$, every prime element $\\pi\\in\\mathcal O_d$, and all positive integers $\\alpha_1,\\alpha_2,n$, is\n$$x=\\pi^{\\alpha_1}\\overline{\\pi}^{\\alpha_2}$$\nnecessarily $n$-powerfully solitary in $\\mathcal O_d$? Here $\\overline{\\pi}$ denotes quadratic conjugation. In other words, must every $z\\in\\mathcal O_d\\setminus\\{0\\}$ with $I_n(z)=I_n(x)$ satisfy $|z|=|x|$?",
+      "title": "Defant’s question on powerful solitude of products of conjugate prime powers"
+    },
+    "zh": {
+      "contribution": "Lean 命题以整基描述九个整数环，按相伴类各取一个约数，考察所有与该乘积丰度指数相同的同环非零元素是否具有相同的绝对值。",
+      "credit": "Colin Defant 提出这条未编号的加强问句，并证明单个素元幂情形与若干奇数丰度指数情形。Trureturing 题目档案记录了后来的否定答案，反例来自根号参数为负十一的环内由有理素数三分裂得到的一对共轭素元。",
+      "motivation": "Defant 已证明单个素元幂的幂孤立性，进而追问素元及其共轭各自取任意正整数次幂后相乘，所得的乘积是否仍具幂孤立性。",
+      "statement": "记 $\\mathcal O_d=\\mathcal O_{\\mathbb Q(\\sqrt d)}$。对每个 $d\\in K$、每个环 $\\mathcal O_d$ 的素元 $\\pi$，以及任意正整数 $\\alpha_1,\\alpha_2,n$，\n$$x=\\pi^{\\alpha_1}\\overline{\\pi}^{\\alpha_2}$$\n是否必为 $\\mathcal O_d$ 中的 $n$-幂孤立元？这里 $\\overline{\\pi}$ 是 $\\pi$ 的二次共轭。也就是说，对每个满足 $I_n(z)=I_n(x)$ 的 $z\\in\\mathcal O_d\\setminus\\{0\\}$，是否必有 $|z|=|x|$？",
+      "title": "Defant 关于共轭素元幂乘积的幂孤立性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094922-3A36-DefantPowerfulSolitudeOfConjugatePrimePowerProducts",
+  "review_scope": {
+    "boundary_cases": "The three angle sectors include the initial ray and exclude the terminal ray. Zero is excluded from the index, the factors and the comparator. The three exponent ranges start at one and permit both equal and unequal product exponents.",
+    "correspondence": {
+      "conclusion": "The product is nonzero, as follows from the hypotheses, and any nonzero element of the same ring with its index must share its absolute value.",
+      "correspondence": "The coordinate ring is the paper’s ring in the positive imaginary embedding. The finite divisor sum and the order of the implications match the paper after exchanging the two sides of its symmetric equalities.",
+      "definitions": "The introduction fixes the rings, integral bases and complex absolute value. Section Two supplies the associate sectors, divisor power sum, normalized abundancy index and definition of powerful solitude.",
+      "hypotheses": "The radicand belongs to the paper’s nine element set, the base is a prime element of its integer ring, and the two product exponents and the index exponent independently range over positive integers.",
+      "reviewer": "site-review-2bcHRMwh54Qw3djpaC7cS1mRLgkgtWLfeErK4IQRVU0",
+      "scope": "The proposition records Defant’s separate stronger question in its positive direction. The bounds and the ring prime quantifier retain both split and associate cases, and include even as well as odd index exponents.",
+      "source_statement": "The unnumbered second sentence immediately after the statement of Conjecture Four dot One on page twenty-three asks about all products of positive powers of a ring prime and its conjugate."
+    },
+    "dependencies": "The frozen Lean statement imports Mathlib. Its quadratic algebra, conjugation, norm, real powers and finite support summation supply the definitions. The statement carries no assumption about the answer or prior work.",
+    "domains": "The radicand and ring coordinates are integral. The exponents of the factors and the index are positive naturals. Absolute values and normalized indices are real, and each comparator lies in the selected ring.",
+    "nonvacuity": "Each selected ring is an imaginary quadratic domain. Nonzero elements have positive norm and finitely many sector divisors. The element one is always such a divisor. Ring primes exist, and the product itself is one admissible comparator.",
+    "preparer": "site-publication-3226869ede58ebb53f5c56f4aab00cd041317b25",
+    "reviewer": "site-review-2bcHRMwh54Qw3djpaC7cS1mRLgkgtWLfeErK4IQRVU0",
+    "source_sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d",
+    "target_digest": "771d54e80a5c0225a3cb4e113048dfcfbe8b2c1859c4e4100bf7ba6f23123252"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Defant"
+    ],
+    "locator": "Section Four, page twenty-three, the unnumbered question immediately following the statement of Conjecture Four dot One.",
+    "path": "README.md",
+    "prior_credit": "Colin Defant posed the question and proved the single prime power case and some cases at odd index exponents. The TrureTuring dossier records the negative answer to the adjoining question using the same split prime counterexample as for the numbered conjecture.",
+    "revision": "3226869ede58ebb53f5c56f4aab00cd041317b25",
+    "sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d"
+  },
+  "source_digest": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d",
+  "sources": {
+    "README.md": {
+      "sha256": "31f00f65ecdba034bef49e6f9efe81d6d504baa56769aa1fe8eadeb031949e8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℤ, d ∈ ({-163, -67, -43, -19, -11, -7, -3, -2, -1} : Finset ℤ) →\n    let R := QuadraticAlgebra ℤ (if d % 4 = 1 then (d - 1) / 4 else d)\n      (if d % 4 = 1 then 1 else 0)\n    let absoluteValue : R → ℝ := fun z => Real.sqrt ((QuadraticAlgebra.norm z : ℤ) : ℝ)\n    let sector : Set R := {z | if d = -1 ∨ d = -3 then\n        0 < z.re ∧ 0 ≤ z.im\n      else\n        0 < z.im ∨ (z.im = 0 ∧ 0 < z.re)}\n    let divisorSum : ℤ → R → ℝ := by\n      classical\n      exact fun n z => ∑ᶠ u : R, if u ∣ z ∧ u ∈ sector then absoluteValue u ^ n else 0\n    let index : ℕ → R → ℝ := fun n z => divisorSum (n : ℤ) z / absoluteValue z ^ n\n    ∀ π : R, Prime π → ∀ a b n : ℕ, 0 < a → 0 < b → 0 < n →\n      let x := π ^ a * (star π) ^ b\n      x ≠ 0 ∧ ∀ z : R, z ≠ 0 → index n x = index n z → absoluteValue x = absoluteValue z\n",
+    "state": "preparing",
+    "target_digest": "771d54e80a5c0225a3cb4e113048dfcfbe8b2c1859c4e4100bf7ba6f23123252"
+  },
+  "target_id": "proposition"
+}
